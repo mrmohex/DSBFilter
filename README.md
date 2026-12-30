@@ -1,6 +1,6 @@
-# DSFilter
+# DSBFilter
 <img width="1280" height="640" alt="cover" src="https://github.com/user-attachments/assets/49294b4b-e66d-4bab-a809-488a2e652fe0" />
-**DSFilter** is a Windows utility that reads a Sony DualShock 4 (PS4) controller over USB, selectively blocks supported buttons, and forwards the remaining input to a virtual Xbox 360 controller.
+**DSBFilter** is a Windows utility that reads a Sony DualShock 4 (PS4) controller over USB, selectively blocks supported buttons, and forwards the remaining input to a virtual Xbox 360 controller.
 
 It includes a dark GUI, live controller visualization, individual button toggles, connection refresh, and HidHide-assisted recovery.
 
@@ -37,8 +37,8 @@ Install the ViGEmBus driver to enable creation of the virtual Xbox 360 controlle
 ### 2. Clone the repository
 
 ```powershell
-git clone https://github.com/mrmohex/DSFilter.git
-cd DSFilter
+git clone https://github.com/mrmohex/DSBFilter.git
+cd DSBFilter
 ```
 
 Alternatively, download the repository ZIP and extract it.
@@ -63,7 +63,7 @@ The application automatically attempts to detect the DualShock 4.
 ## Usage
 
 1. Connect the DualShock 4 to the PC over USB.
-2. Launch DSFilter and check the **Controller** status.
+2. Launch DSBFilter and check the **Controller** status.
 3. If the controller is not detected, check the cable and click **Refresh**.
 4. In **Buttons**, select the buttons you want to block. Selected/amber buttons are blocked; unselected buttons are forwarded.
 5. Click **Start filtering** to create the virtual Xbox 360 controller and begin forwarding input.
@@ -92,15 +92,15 @@ The D-pad and both analog sticks are forwarded. The D-pad does not currently hav
 
 HidHide can prevent games from detecting both the physical DS4 and the virtual Xbox controller, which may otherwise cause duplicate input.
 
-1. First run DSFilter and verify that the virtual Xbox controller works **without hiding the physical controller**.
+1. First run DSBFilter and verify that the virtual Xbox controller works **without hiding the physical controller**.
 2. Open the HidHide Configuration Client.
-3. Add the executable that runs DSFilter to the HidHide **Applications** allow-list:
+3. Add the executable that runs DSBFilter to the HidHide **Applications** allow-list:
    - When running from source, add the Python interpreter used to launch the script. Find it with:
      `py -c "import sys; print(sys.executable)"`
    - For a packaged build, add `controller_button_filter.exe`.
 4. Enable device hiding and select the Sony DualShock 4 in HidHide's device list.
-5. Restart DSFilter if needed. The allowed DSFilter process should still be able to read the physical controller, while games should see the virtual Xbox controller.
-6. If DSFilter cannot find a controller hidden by HidHide, click **Refresh**. The recovery routine registers the current Python executable, temporarily unhides detected Sony devices, reconnects, and hides them again.
+5. Restart DSBFilter if needed. The allowed DSBFilter process should still be able to read the physical controller, while games should see the virtual Xbox controller.
+6. If DSBFilter cannot find a controller hidden by HidHide, click **Refresh**. The recovery routine registers the current Python executable, temporarily unhides detected Sony devices, reconnects, and hides them again.
 
 If recovery fails, use **Browse...** in the HidHide location section to select `HidHideCLI.exe`, not `HidHideClient.exe`. The selected path is saved at:
 
@@ -140,21 +140,21 @@ If HidHide is enabled, add this executable to its Applications allow-list. The p
 | Controller not found | Check the USB data cable, reconnect the controller, and click **Refresh**. |
 | Controller disconnects | Reconnect it and click **Refresh**. If hidden by HidHide, check the CLI path and allow-list. |
 | Virtual Xbox controller is not created | Verify ViGEmBus is installed correctly, then restart Windows and retry. |
-| Game detects duplicate controllers | After verifying virtual input, configure HidHide to hide the physical DS4 while allowing DSFilter. |
+| Game detects duplicate controllers | After verifying virtual input, configure HidHide to hide the physical DS4 while allowing DSBFilter. |
 | HidHide recovery fails | Select the correct `HidHideCLI.exe` and check required permissions. |
-| No input or conflicting input | Close other remappers/controller tools and test with DSFilter alone. |
+| No input or conflicting input | Close other remappers/controller tools and test with DSBFilter alone. |
 
 ## Safety notes
 
 - Verify the virtual controller before enabling HidHide device hiding.
 - Use **Stop safely** before disconnecting the controller or closing the application.
-- Do not hide the physical controller from DSFilter itself; the DSFilter process must be allowed to access it.
-- DSFilter changes input routing on your PC; it does not modify controller firmware.
+- Do not hide the physical controller from DSBFilter itself; the DSBFilter process must be allowed to access it.
+- DSBFilter changes input routing on your PC; it does not modify controller firmware.
 
 ## Project structure
 
 ```text
-DSFilter/
+DSBFilter/
 ├── controller_button_filter.py
 ├── controller_button_filter.spec
 ├── controller.ico
