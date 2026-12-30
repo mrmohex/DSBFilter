@@ -1,5 +1,6 @@
 # DSBFilter
 <img width="1280" height="640" alt="cover" src="https://github.com/user-attachments/assets/49294b4b-e66d-4bab-a809-488a2e652fe0" />
+
 **DSBFilter** is a Windows utility that reads a Sony DualShock 4 (PS4) controller over USB, selectively blocks supported buttons, and forwards the remaining input to a virtual Xbox 360 controller.
 
 It includes a dark GUI, live controller visualization, individual button toggles, connection refresh, and HidHide-assisted recovery.
